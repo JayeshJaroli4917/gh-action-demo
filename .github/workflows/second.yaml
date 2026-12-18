@@ -5,5 +5,9 @@ jobs:
         runs-on: ububntu-latest
 
         steps:
+            - name: Checkout repo
+              uses: actions/checkout@v4
+
+        steps:
             - name: run python code
               run: python jj.py
