@@ -1,16 +1,8 @@
 name: Second Workflow
 on:
-  push:
-  workflow_dispatch:
-    inputs:
-      environment:
-        description: "Choose deployment environment"
-        required: true
-        type: choice
-        options:
-          - development
-          - staging
-          - production
+  schedule:
+    - cron: '*/1 * * * *'
+    
 jobs:
     demo-2:
         runs-on: ubuntu-latest
