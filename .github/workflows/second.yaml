@@ -14,3 +14,13 @@ jobs:
 
             - name: run python code
               run: python jj.py
+    
+    demo-3:
+        runs-on: ubuntu-latest 
+        
+        steps:
+            - name: chekout repo
+              uses: actions/checkout@v4
+
+            - name: run code
+              run: python mew.py
