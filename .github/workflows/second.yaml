@@ -2,7 +2,7 @@ name: Second Workflow
 on: 
   push:
   schedule:
-    - cron: '*/1 * * * *'
+    - cron: '*/5 * * * *'
     
 jobs:
     demo-2:
