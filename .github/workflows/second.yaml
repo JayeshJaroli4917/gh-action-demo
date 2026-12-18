@@ -2,12 +2,11 @@ name: Second Workflow
 on: push
 jobs:
     demo-2:
-        runs-on: ububntu-latest
+        runs-on: ubuntu-latest
 
         steps:
             - name: Checkout repo
               uses: actions/checkout@v4
 
-        steps:
             - name: run python code
               run: python jj.py
