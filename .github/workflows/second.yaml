@@ -1,7 +1,6 @@
 name: Second Workflow
 on:
-  schedule:
-    - cron: '*/5 * * * *'
+  workflow_call:
     
 jobs:
     demo-2:

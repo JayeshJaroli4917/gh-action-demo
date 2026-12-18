@@ -2,7 +2,4 @@ name: First Workflow
 on: push 
 jobs:
     demo:
-        runs-on: ubuntu-latest
-        steps:
-            - name: call second file
-              uses: ./.github/workflows/second.yaml
+        uses: ./.github/workflows/second.yaml
