@@ -1,23 +1,28 @@
-name: GitHub Context Practice
+name: ENV demo
+on: push
 
-on:
-  push:
-  workflow_dispatch:
+env:
+    APP_NAME: Fast API
 
 jobs:
-  context-demo:
-    runs-on: ubuntu-latest
+    test:
+        runs-on: ubuntu-latest
+        env:
+            ENVIRONMENT: Testing
 
-    steps:
-      - name: Repository Information
-        run: |
-          echo "Repository: ${{ github.repository }}"
-          echo "Owner: ${{ github.repository_owner }}"
-          echo "Actor: ${{ github.actor }}"
+        steps:
+            - name: Checkout repo
+              uses: actions/checkout@v4
 
-      - name: Workflow Information
-        run: |
-          echo "Event: ${{ github.event_name }}"
-          echo "Branch: ${{ github.ref_name }}"
-          echo "Run Number: ${{ github.run_number }}"
-          echo "Run ID: ${{ github.run_id }}"
+            - name: Display WF variable
+              run: 'echo "Application: $APP_NAME"'
+
+            - name: Display job variable
+              run: echo "ENVIRONMENT=$ENVIRONMENT"
+            
+            - name: Display step variable
+              env:
+                TEST: enabled
+              run: 'echo "Test_mode: $TEST"'
+
+
