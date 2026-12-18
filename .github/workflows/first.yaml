@@ -1,16 +1,9 @@
 name: First Workflow
-on: workflow_dispatch 
+on: push 
 jobs:
     demo:
         runs-on: ubuntu-latest
+        
         steps:
-            - name: checkout repo
-              uses: actions/checkout@v4
-              
-            - name: Setup Python
-              uses: actions/setup-python@v4
-              with:
-                python-version: '3.12'
-
-            - name: Run code
-              run: python main.py
+            - name: call second file
+              uses: ./.gthub/workflows/second.yaml
