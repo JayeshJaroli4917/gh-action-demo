@@ -1,5 +1,23 @@
-name: First Workflow
-on: workflow_dispatch
+name: GitHub Context Practice
+
+on:
+  push:
+  workflow_dispatch:
+
 jobs:
-    demo:
-        uses: ./.github/workflows/second.yaml
+  context-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository Information
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Owner: ${{ github.repository_owner }}"
+          echo "Actor: ${{ github.actor }}"
+
+      - name: Workflow Information
+        run: |
+          echo "Event: ${{ github.event_name }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Run Number: ${{ github.run_number }}"
+          echo "Run ID: ${{ github.run_id }}"
