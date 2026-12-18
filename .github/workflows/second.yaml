@@ -1,11 +1,16 @@
 name: Second Workflow
 on:
   push:
-  workflow_run:
-    workflows:
-      - First Workflow
-    types:
-      - completed
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Choose deployment environment"
+        required: true
+        type: choice
+        options:
+          - development
+          - staging
+          - production
 jobs:
     demo-2:
         runs-on: ubuntu-latest
